@@ -1,0 +1,32 @@
+name: Rust singular matrices
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rust-singular-matrices/**"
+      - ".github/workflows/rust-singular-matrices.yml"
+  pull_request:
+    paths:
+      - "rust-singular-matrices/**"
+      - ".github/workflows/rust-singular-matrices.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust-singular-matrices
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test --verbose
+
+      - name: Build release
+        run: cargo build --release --verbose
