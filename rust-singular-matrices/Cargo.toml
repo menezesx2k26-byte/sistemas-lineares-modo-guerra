@@ -1,0 +1,9 @@
+[package]
+name = "singular-matrices"
+version = "0.1.0"
+edition = "2021"
+description = "Experimento em Rust para detectar matrizes quadradas singulares de ate 1000x1000"
+
+[profile.release]
+lto = true
+codegen-units = 1
