@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratório interativo da cifra de Hill com matrizes 2 por 2.">
+  <title>Hill Cipher Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">Álgebra linear × criptografia</p>
+      <h1>Hill Cipher Lab</h1>
+      <p class="lead">Veja uma matriz transformar pares de letras em aritmética modular.</p>
+    </header>
+
+    <section class="card controls" aria-labelledby="key-title">
+      <div>
+        <h2 id="key-title">Matriz-chave K</h2>
+        <div class="matrix" aria-label="Matriz-chave 2 por 2">
+          <input id="k00" type="number" value="3" aria-label="Linha 1, coluna 1">
+          <input id="k01" type="number" value="3" aria-label="Linha 1, coluna 2">
+          <input id="k10" type="number" value="2" aria-label="Linha 2, coluna 1">
+          <input id="k11" type="number" value="5" aria-label="Linha 2, coluna 2">
+        </div>
+        <p id="key-status" class="status" role="status"></p>
+      </div>
+
+      <div class="message-area">
+        <label for="message">Mensagem</label>
+        <textarea id="message" rows="4">MATRIZES EM CRIPTOGRAFIA</textarea>
+        <div class="actions">
+          <button id="encrypt" type="button">Criptografar</button>
+          <button id="decrypt" class="secondary" type="button">Descriptografar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <div class="result-head">
+        <h2>Resultado</h2>
+        <button id="copy" class="ghost" type="button">Copiar</button>
+      </div>
+      <output id="output">—</output>
+      <p id="normalization" class="muted"></p>
+    </section>
+
+    <section class="card" aria-labelledby="steps-title">
+      <h2 id="steps-title">Cálculo por blocos</h2>
+      <div id="steps" class="steps">
+        <p class="muted">Execute uma operação para visualizar as multiplicações.</p>
+      </div>
+    </section>
+
+    <footer>Projeto educacional · A = 0, B = 1, …, Z = 25</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
